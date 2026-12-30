@@ -20,8 +20,8 @@ $('#openBtn').addEventListener('click', () => {
   if (opened) return;
   opened = true;
   envelope.classList.add('open');
-  // start music a moment later so the envelope animation never competes with audio loading
-  setTimeout(() => Music.start(), 900);
+  // Start audio directly from the tap so browsers allow playback.
+  Music.start();
   setTimeout(() => {
     intro.classList.add('hide');
     document.body.classList.remove('locked');
